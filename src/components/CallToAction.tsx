@@ -1,3 +1,5 @@
+import { Link } from 'react-router-dom';
+
 type Props = {
   title: string;
   primaryLabel: string;
@@ -5,6 +7,29 @@ type Props = {
   secondaryLabel: string;
   secondaryHref: string;
 };
+
+function SmartLink({
+  href,
+  className,
+  children,
+}: {
+  href: string;
+  className: string;
+  children: React.ReactNode;
+}) {
+  if (href.startsWith('http')) {
+    return (
+      <a href={href} target="_blank" rel="noreferrer" className={className}>
+        {children}
+      </a>
+    );
+  }
+  return (
+    <Link to={href} className={className}>
+      {children}
+    </Link>
+  );
+}
 
 export default function CallToAction({
   title,
@@ -19,20 +44,18 @@ export default function CallToAction({
         {title}
       </h2>
       <div className="flex gap-3">
-        <a
+        <SmartLink
           href={primaryHref}
           className="rounded-full bg-slate-blue px-6 py-3.5 font-semibold text-off-white"
         >
           {primaryLabel}
-        </a>
-        <a
+        </SmartLink>
+        <SmartLink
           href={secondaryHref}
-          target="_blank"
-          rel="noreferrer"
           className="rounded-full border-[1.5px] border-slate-blue px-6 py-3 font-semibold text-slate-blue hover:bg-white/50"
         >
           {secondaryLabel}
-        </a>
+        </SmartLink>
       </div>
     </section>
   );
