@@ -6,7 +6,7 @@ export default function Layout() {
   return (
     <div className="min-h-screen">
       <Navbar />
-      <main className="mx-auto max-w-6xl px-8">
+      <main className="mx-auto max-w-[1400px] px-6 md:px-10">
         <Outlet />
       </main>
       <Footer />
